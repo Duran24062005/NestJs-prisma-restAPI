@@ -31,6 +31,12 @@
 $ yarn install
 ```
 
+## Prisma ORM 7
+
+This project uses Prisma ORM 7 with a generated client in `generated/prisma`.
+If TypeScript reports `Cannot find module '@prisma/client'`, review the local
+setup notes in [docs/prisma-v7-client.md](docs/prisma-v7-client.md).
+
 ## Compile and run the project
 
 ```bash
