@@ -102,8 +102,124 @@ Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 
 [Nestjs & Prisma - CRUD REST API desde cero](https://www.youtube.com/watch?v=vUcNydH1tz0)
 
+## Project overview
+
+This repository is a NestJS REST API project backed by Prisma ORM and SQLite.
+It is currently in an early setup stage: the Prisma layer is configured, the
+`Task` data model exists in the Prisma schema, and the `task` module files have
+been scaffolded.
+
+The generated NestJS starter endpoint was removed, so `GET /` currently returns
+`404 Not Found` until an application controller or feature route is registered.
+
+## Current stack
+
+- Runtime: Node.js with NestJS 11.
+- Language: TypeScript.
+- Package manager: Yarn.
+- ORM: Prisma ORM 7.8.0.
+- Database: SQLite for local development.
+- Main domain model: `Task`.
+
+## Project structure
+
+```txt
+src/
+  main.ts                 Application bootstrap.
+  app.module.ts           Root NestJS module.
+  prisma/
+    prisma.module.ts      Exports PrismaService for other modules.
+    prisma.service.ts     Manages Prisma connection lifecycle.
+  task/
+    task.controller.ts    Task controller scaffold.
+    task.service.ts       Task service scaffold.
+    task.module.ts        Task module scaffold.
+
+prisma/
+  schema.prisma           Prisma schema and client generator config.
+  migrations/             Versioned database migrations.
+
+docs/
+  prisma-v7-client.md     Prisma 7 client setup notes.
+  system-artifact.md      Current system artifact and architecture notes.
+```
+
+## Local setup
+
+Install dependencies:
+
+```bash
+yarn install
+```
+
+Create the local environment file from the example:
+
+```bash
+cp .env.example .env
+```
+
+Generate Prisma Client after installing dependencies or changing the Prisma
+schema:
+
+```bash
+yarn prisma generate
+```
+
+Run the application in watch mode:
+
+```bash
+yarn start:dev
+```
+
+Build the application:
+
+```bash
+yarn build
+```
+
 ## Prisma ORM 7
 
-This project uses Prisma ORM 7 with a generated client in `generated/prisma`.
-If TypeScript reports `Cannot find module '@prisma/client'`, review the local
-setup notes in [docs/prisma-v7-client.md](docs/prisma-v7-client.md).
+This project uses Prisma ORM 7 with the `prisma-client` generator:
+
+```prisma
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+```
+
+That means Prisma Client is generated into `generated/prisma`, and application
+code imports it from the generated project path:
+
+```ts
+import { PrismaClient } from '../../generated/prisma/client';
+```
+
+If TypeScript reports this error:
+
+```txt
+Cannot find module '@prisma/client' or its corresponding type declarations.
+```
+
+check two things:
+
+1. `@prisma/client` must be installed because the generated client depends on
+   its runtime.
+2. The generated client must exist, so run `yarn prisma generate`.
+
+More detail is documented in
+[docs/prisma-v7-client.md](docs/prisma-v7-client.md).
+
+## Internal documentation
+
+- [Prisma ORM 7 and generated client](docs/prisma-v7-client.md)
+- [System artifact](docs/system-artifact.md)
+
+## Development notes
+
+- `generated/prisma` is generated code and should not be edited manually.
+- `dev.db` is a local SQLite database artifact and should not be committed.
+- `.env` is local configuration; `.env.example` documents the expected keys.
+- Database structure should be tracked through `prisma/migrations`.
+- New feature modules should be registered in `src/app.module.ts` before their
+  routes become available.
