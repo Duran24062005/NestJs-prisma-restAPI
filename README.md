@@ -31,12 +31,6 @@
 $ yarn install
 ```
 
-## Prisma ORM 7
-
-This project uses Prisma ORM 7 with a generated client in `generated/prisma`.
-If TypeScript reports `Cannot find module '@prisma/client'`, review the local
-setup notes in [docs/prisma-v7-client.md](docs/prisma-v7-client.md).
-
 ## Compile and run the project
 
 ```bash
@@ -102,4 +96,14 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+
 # NestJs-prisma-restAPI
+
+[Nestjs & Prisma - CRUD REST API desde cero](https://www.youtube.com/watch?v=vUcNydH1tz0)
+
+## Prisma ORM 7
+
+This project uses Prisma ORM 7 with a generated client in `generated/prisma`.
+If TypeScript reports `Cannot find module '@prisma/client'`, review the local
+setup notes in [docs/prisma-v7-client.md](docs/prisma-v7-client.md).
